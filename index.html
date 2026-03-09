@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caitlin Haydon — Social Media Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #9aab65;
+      --accent-light: #c8d4a0;
+      --accent-dark: #7a8c4e;
+      --black: #0e0e0e;
+      --off-white: #f8f6f2;
+      --warm-white: #fdfcf9;
+      --grey-light: #e8e5e0;
+      --grey-mid: #a09d98;
+      --grey-dark: #4a4845;
+      --text: #1a1917;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--warm-white);
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(253, 252, 249, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-color: var(--grey-light); }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey-dark);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 400;
+    }
+    .nav-links a:hover { color: var(--accent-dark); }
+
+    /* ── HERO ── */
+    #about {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 4rem;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.8rem;
+      color: var(--text);
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent-dark);
+    }
+
+    .hero-bio {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--grey-dark);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--grey-dark);
+      border: 1px solid var(--grey-light);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .hero-right {
+      position: relative;
+      background: var(--off-white);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-graphic {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-initials {
+      font-family: var(--serif);
+      font-size: clamp(8rem, 18vw, 16rem);
+      font-weight: 300;
+      color: var(--grey-light);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      user-select: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      right: 3rem;
+      background: white;
+      border: 1px solid var(--grey-light);
+      padding: 1.2rem 1.5rem;
+      font-size: 0.75rem;
+      text-align: center;
+      z-index: 2;
+    }
+    .hero-badge strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--accent-dark);
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+    .hero-badge span {
+      color: var(--grey-mid);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .accent-line {
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 4rem; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 1.5rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--accent-dark); }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--grey-dark);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 4rem;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--off-white);
+    }
+
+    .services-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      background: var(--grey-light);
+      border: 1.5px solid var(--grey-light);
+    }
+
+    .package-card {
+      background: var(--warm-white);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .package-card:hover { background: white; }
+    .package-card.featured {
+      background: var(--text);
+      color: white;
+    }
+    .package-card.featured:hover { background: #2a2825; }
+
+    .package-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    .package-card.featured .package-tag { color: var(--accent-light); }
+
+    .package-name {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+      line-height: 1.1;
+    }
+    .package-card.featured .package-name { color: white; }
+
+    .package-desc {
+      font-size: 0.78rem;
+      color: var(--grey-mid);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .package-card.featured .package-desc { color: #a09d98; }
+
+    .package-price {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+    .package-card.featured .package-price { color: white; }
+    .package-price sup { font-size: 1.2rem; vertical-align: super; }
+    .package-price sub { font-size: 0.9rem; color: var(--grey-mid); }
+    .package-card.featured .package-price sub { color: #a09d98; }
+
+    .package-posts {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+    .package-card.featured .package-posts { color: var(--accent-light); }
+
+    .package-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+    .package-features li {
+      font-size: 0.82rem;
+      color: var(--grey-dark);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--grey-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      line-height: 1.4;
+    }
+    .package-card.featured .package-features li {
+      color: #c8c5c0;
+      border-color: rgba(255,255,255,0.1);
+    }
+    .package-features li::before {
+      content: '—';
+      color: var(--accent);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .package-card.featured .package-features li::before { color: var(--accent-light); }
+
+    .addons-section {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .addons-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: var(--grey-dark);
+    }
+
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--grey-light);
+      border: 1px solid var(--grey-light);
+    }
+
+    .addon-item {
+      background: var(--warm-white);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      transition: background 0.15s;
+    }
+    .addon-item:hover { background: white; }
+    .addon-item span:first-child { color: var(--grey-dark); }
+    .addon-item span:last-child { color: var(--accent-dark); font-weight: 500; }
+
+    .commitment-note {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      padding: 1.2rem 1.5rem;
+      border-left: 3px solid var(--accent);
+      background: white;
+      font-size: 0.8rem;
+      color: var(--grey-mid);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* ── PORTFOLIO ── */
+    #portfolio { background: var(--warm-white); }
+
+    .portfolio-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--grey-light);
+      border: 1.5px solid var(--grey-light);
+    }
+
+    .portfolio-card {
+      background: var(--warm-white);
+      padding: 2.5rem 2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .portfolio-card:hover { background: white; }
+    .portfolio-card:hover .card-arrow { opacity: 1; transform: translate(2px, -2px); }
+
+    .card-client {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--grey-mid);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .card-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      background: var(--off-white);
+      color: var(--grey-dark);
+      border: 1px solid var(--grey-light);
+    }
+
+    .card-arrow {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: all 0.2s;
+    }
+
+    /* ── PROCESS STRIP ── */
+    .process-strip {
+      background: var(--text);
+      padding: 5rem 4rem;
+    }
+
+    .process-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .process-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      font-weight: 500;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .process-label::before {
+      content: '';
+      display: inline-block;
+      width: 1.5rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .process-step {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .process-step:last-child { border-right: none; }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.1);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .step-name {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+    }
+
+    .step-desc {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--off-white);
+    }
+
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-left {}
+
+    .contact-links {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--grey-light);
+      border: 1px solid var(--grey-light);
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.5rem;
+      background: var(--warm-white);
+      text-decoration: none;
+      transition: background 0.15s;
+      font-size: 0.82rem;
+    }
+    .contact-link:hover { background: white; }
+    .contact-link-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      font-weight: 500;
+    }
+    .contact-link-value {
+      color: var(--text);
+      font-weight: 400;
+    }
+    .contact-link-arrow {
+      color: var(--accent);
+      font-size: 0.9rem;
+      transition: transform 0.15s;
+    }
+    .contact-link:hover .contact-link-arrow { transform: translate(3px, -3px); }
+
+    .contact-right {}
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--grey-light);
+      border: 1px solid var(--grey-light);
+    }
+
+    .form-group {
+      background: var(--warm-white);
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      font-weight: 500;
+      padding: 1rem 1.5rem 0.3rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      display: block;
+      width: 100%;
+      padding: 0.5rem 1.5rem 1rem;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 300;
+      resize: none;
+      appearance: none;
+    }
+
+    .form-group select option { background: var(--warm-white); }
+
+    .form-group textarea { min-height: 100px; }
+
+    .form-submit {
+      padding: 1.5rem;
+      background: var(--warm-white);
+    }
+
+    .form-submit .btn { width: 100%; justify-content: center; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+    }
+    .footer-name span { color: var(--accent-light); }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14,14,14,0.7);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--warm-white);
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.25s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal-header {
+      padding: 2.5rem 2.5rem 1.5rem;
+      border-bottom: 1px solid var(--grey-light);
+      position: sticky;
+      top: 0;
+      background: var(--warm-white);
+      z-index: 1;
+    }
+
+    .modal-client {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--grey-mid);
+      transition: color 0.15s;
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--text); }
+
+    .modal-body {
+      padding: 2rem 2.5rem 2.5rem;
+    }
+
+    .modal-body p {
+      font-size: 0.88rem;
+      color: var(--grey-dark);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .modal-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--grey-light);
+      border: 1px solid var(--grey-light);
+      margin: 1.5rem 0;
+    }
+
+    .result-item {
+      background: var(--off-white);
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+
+    .result-num {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--accent-dark);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .result-label {
+      font-size: 0.68rem;
+      color: var(--grey-mid);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      #about { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 7rem 1.5rem 3rem; }
+      .hero-right { display: none; }
+      section { padding: 5rem 1.5rem; }
+      .packages-grid,
+      .addons-grid,
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .process-step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+      .process-strip { padding: 4rem 1.5rem; }
+      .modal-results { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#about" class="nav-logo">Caitlin <span>Haydon</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO / ABOUT -->
+  <section id="about">
+    <div class="hero-left">
+      <p class="hero-tag">Social Media Manager</p>
+      <h1 class="hero-name">Caitlin<br><em>Haydon.</em></h1>
+      <p class="hero-bio">
+        Hi! I'm a freelance social media manager based in the Bay Area, California. I started content creation because of my love for storytelling and turning creativity into strategy. Looking to jumpstart your business' social media? I'm your girl.
+      </p>
+      <div class="hero-links">
+        <a href="mailto:caitlin_haydon@outlook.com" class="btn btn-primary">Get in touch</a>
+        <a href="https://www.linkedin.com/in/chaydon/" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://www.instagram.com/caitlinmakescontent" target="_blank" class="btn btn-outline">Instagram</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="accent-line"></div>
+      <div class="hero-graphic">
+        <div class="hero-initials">CH</div>
+        <div class="hero-badge">
+          <strong>916+</strong>
+          <span>Followers grown</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header fade-up">
+      <p class="section-label">What I offer</p>
+      <h2 class="section-title">Services & <em>Pricing</em></h2>
+      <p class="section-subtitle">Three clear packages built around what actually moves the needle on Instagram — no fluff, no filler.</p>
+    </div>
+
+    <div class="packages-grid fade-up">
+      <div class="package-card">
+        <p class="package-tag">Connect</p>
+        <h3 class="package-name">Connect</h3>
+        <p class="package-desc">Great for getting started</p>
+        <div class="package-price"><sup>$</sup>500<sub>/mo</sub></div>
+        <p class="package-posts">8 posts per month · 4 filming hours</p>
+        <ul class="package-features">
+          <li>Content creation, copywriting, editing, scheduling & posting</li>
+          <li>Full community management (responding to comments & DMs daily)</li>
+          <li>Monthly strategy & scheduling meeting</li>
+          <li>Monthly analytics report with insights</li>
+        </ul>
+      </div>
+
+      <div class="package-card featured">
+        <p class="package-tag">Most popular</p>
+        <h3 class="package-name">Engage</h3>
+        <p class="package-desc">Best for steady, consistent growth</p>
+        <div class="package-price"><sup>$</sup>800<sub>/mo</sub></div>
+        <p class="package-posts">12 posts per month · 8 filming hours</p>
+        <ul class="package-features">
+          <li>Content creation, copywriting, editing, scheduling & posting</li>
+          <li>Full community management (responding to comments & DMs daily)</li>
+          <li>Monthly strategy & scheduling meeting</li>
+          <li>Story management (3–5 stories/week)</li>
+          <li>Monthly analytics report with insights</li>
+          <li>Hashtag research & optimisation</li>
+        </ul>
+      </div>
+
+      <div class="package-card">
+        <p class="package-tag">Amplify</p>
+        <h3 class="package-name">Amplify</h3>
+        <p class="package-desc">Full-scale presence & maximum output</p>
+        <div class="package-price"><sup>$</sup>1,100<sub>/mo</sub></div>
+        <p class="package-posts">16 posts per month · 12 filming hours</p>
+        <ul class="package-features">
+          <li>Content creation, copywriting, editing, scheduling & posting</li>
+          <li>Full community management (responding to comments & DMs daily)</li>
+          <li>Monthly strategy & scheduling meeting</li>
+          <li>Story management (3–5 stories/week)</li>
+          <li>Monthly analytics report with insights</li>
+          <li>Hashtag research & optimisation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="addons-section fade-up">
+      <h3 class="addons-title">One-off services</h3>
+      <div class="addons-grid">
+        <div class="addon-item"><span>3-Month Instagram Growth Strategy</span><span>$200</span></div>
+        <div class="addon-item"><span>Instagram Profile Audit & Report</span><span>$120</span></div>
+        <div class="addon-item"><span>Hashtag Bank</span><span>$80</span></div>
+        <div class="addon-item"><span>Caption Pack — 10 captions</span><span>$150</span></div>
+        <div class="addon-item"><span>4-Week Story Content Plan</span><span>$100</span></div>
+        <div class="addon-item"><span>Single Reel — filmed, edited & captioned</span><span>$180</span></div>
+      </div>
+      <p class="commitment-note">All monthly packages require a 3-month minimum commitment. After that, renew, adjust, or reassess — totally flexible.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS STRIP -->
+  <div class="process-strip">
+    <div class="process-inner">
+      <p class="process-label">My process</p>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <p class="step-name">Strategize</p>
+          <p class="step-desc">Audit the account, define content pillars, build a hashtag bank & style guide</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <p class="step-name">Plan</p>
+          <p class="step-desc">Build a monthly content calendar with post outlines & scripts</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <p class="step-name">Create</p>
+          <p class="step-desc">Schedule content days, film, edit & design posts</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <p class="step-name">Approve</p>
+          <p class="step-desc">Send to client for review & approval before anything goes live</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">05</div>
+          <p class="step-name">Engage</p>
+          <p class="step-desc">Respond to DMs & comments daily to build community</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">06</div>
+          <p class="step-name">Analyze</p>
+          <p class="step-desc">Review monthly analytics, share report & refine strategy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="portfolio-header fade-up">
+      <p class="section-label">Selected work</p>
+      <h2 class="section-title">My <em>Portfolio</em></h2>
+      <p class="section-subtitle">A sample of the strategy and content work I've produced for wellness and lifestyle brands.</p>
+    </div>
+
+    <div class="portfolio-grid fade-up">
+      <div class="portfolio-card" onclick="openModal('yola')">
+        <span class="card-arrow">↗</span>
+        <p class="card-client">Yoga Studio · Los Altos, CA</p>
+        <h3 class="card-title">Yoga of Los Altos</h3>
+        <p class="card-desc">Full Instagram strategy, 3-month content plan, hashtag bank & feed mockup for a spiritual & traditional yoga studio.</p>
+        <div class="card-tags">
+          <span class="card-tag">Strategy</span>
+          <span class="card-tag">Content Planning</span>
+          <span class="card-tag">Hashtag Research</span>
+        </div>
+      </div>
+
+      <div class="portfolio-card" onclick="openModal('pilates')">
+        <span class="card-arrow">↗</span>
+        <p class="card-client">Pilates Studio</p>
+        <h3 class="card-title">Reformer Pilates Studio</h3>
+        <p class="card-desc">Caption writing, Reel strategy, and content direction for a boutique reformer pilates studio across multiple content categories.</p>
+        <div class="card-tags">
+          <span class="card-tag">Captions</span>
+          <span class="card-tag">Reels Strategy</span>
+          <span class="card-tag">Content Direction</span>
+        </div>
+      </div>
+
+      <div class="portfolio-card" onclick="openModal('rebrand')">
+        <span class="card-arrow">↗</span>
+        <p class="card-client">Analytics Firm · Bay Area</p>
+        <h3 class="card-title">Insight Analytics Rebrand</h3>
+        <p class="card-desc">LinkedIn rebrand announcement copywriting for Insight Analytics (formerly Insight Catastrophe Managers).</p>
+        <div class="card-tags">
+          <span class="card-tag">Copywriting</span>
+          <span class="card-tag">LinkedIn</span>
+          <span class="card-tag">Brand Voice</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-left fade-up">
+        <p class="section-label">Get in touch</p>
+        <h2 class="section-title">Let's work <em>together</em></h2>
+        <p class="section-subtitle">Ready to grow your Instagram presence? Send me a message and let's figure out what would actually work for your business.</p>
+
+        <div class="contact-links">
+          <a href="mailto:caitlin_haydon@outlook.com" class="contact-link">
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">caitlin_haydon@outlook.com</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="https://www.instagram.com/caitlinmakescontent" target="_blank" class="contact-link">
+            <span class="contact-link-label">Instagram</span>
+            <span class="contact-link-value">@caitlinmakescontent</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/chaydon/" target="_blank" class="contact-link">
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">Caitlin Haydon</span>
+            <span class="contact-link-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-right fade-up">
+        <div class="contact-form">
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" placeholder="Jane Smith" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="jane@yourstudio.com" />
+          </div>
+          <div class="form-group">
+            <label for="service">I'm interested in</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>Connect — $500/mo</option>
+              <option>Engage — $800/mo</option>
+              <option>Amplify — $1,100/mo</option>
+              <option>A one-off service</option>
+              <option>Not sure yet — let's chat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell me about your business</label>
+            <textarea id="message" placeholder="What's your brand, what platform are you on, and what's not working right now?"></textarea>
+          </div>
+          <div class="form-submit">
+            <a href="mailto:caitlin_haydon@outlook.com" class="btn btn-primary">Send message ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Caitlin <span>Haydon</span></span>
+    <span class="footer-copy">© 2026 · Social Media Management · Bay Area, CA</span>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal" id="modal-content">
+      <div class="modal-header">
+        <p class="modal-client" id="modal-client"></p>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Fade-up observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Modal data
+    const modals = {
+      yola: {
+        client: 'Yoga Studio · Los Altos, CA',
+        title: 'Yoga of Los Altos — Instagram Strategy',
+        body: `
+          <p>Developed a comprehensive 3-month Instagram growth strategy for Yoga of Los Altos, a spiritual and traditional yoga studio starting at 916 followers. The brief was to grow their presence in a way that felt authentic to their philosophy — not generic wellness content.</p>
+          <p>Deliverables included a full account audit, 5 defined content pillars, a tailored hashtag bank, a month-by-month content calendar with 36 post ideas, and a feed mockup showing the visual direction.</p>
+          <div class="modal-results">
+            <div class="result-item"><div class="result-num">916</div><div class="result-label">Starting followers</div></div>
+            <div class="result-item"><div class="result-num">1,500</div><div class="result-label">3-month target</div></div>
+            <div class="result-item"><div class="result-num">36</div><div class="result-label">Posts planned</div></div>
+          </div>
+          <p>The strategy leaned into the studio's spiritual and traditional angle as a key differentiator — chakra content, Sanskrit education, and yoga philosophy carousels — to attract a deeply engaged niche audience rather than chasing broad reach.</p>
+          <div class="modal-tags">
+            <span class="card-tag">Instagram Strategy</span>
+            <span class="card-tag">Content Pillars</span>
+            <span class="card-tag">Hashtag Research</span>
+            <span class="card-tag">Feed Mockup</span>
+            <span class="card-tag">Content Calendar</span>
+          </div>
+        `
+      },
+      pilates: {
+        client: 'Pilates Studio',
+        title: 'Reformer Pilates — Content & Captions',
+        body: `
+          <p>Ongoing caption writing and content strategy for a boutique reformer pilates studio. Work covered a range of content categories including educational Reels, class highlights, wellness posts, and community-building content.</p>
+          <p>Each caption was written with platform-specific best practices in mind — short, punchy hooks, strategic CTAs, and hashtag sets tailored to the studio's audience size and niche.</p>
+          <div class="modal-results">
+            <div class="result-item"><div class="result-num">10+</div><div class="result-label">Captions written</div></div>
+            <div class="result-item"><div class="result-num">5</div><div class="result-label">Content categories</div></div>
+            <div class="result-item"><div class="result-num">3–5</div><div class="result-label">Hashtags per post</div></div>
+          </div>
+          <p>Key content included: TRX vs. suspension squat comparison Reel, reformer bridging modifications, active cool down education, and a community-led "why showing up matters" post.</p>
+          <div class="modal-tags">
+            <span class="card-tag">Caption Writing</span>
+            <span class="card-tag">Reel Strategy</span>
+            <span class="card-tag">Hashtag Optimisation</span>
+            <span class="card-tag">Content Direction</span>
+          </div>
+        `
+      },
+      rebrand: {
+        client: 'Analytics Firm · Bay Area',
+        title: 'Insight Analytics — Rebrand Announcement',
+        body: `
+          <p>Wrote the LinkedIn rebrand announcement for Insight Analytics (previously Insight Catastrophe Managers), helping the company communicate a significant name change to their professional network in a way that felt confident, forward-looking, and authentic to their brand voice.</p>
+          <p>Two strategic variants were produced — one professional and forward-looking for a corporate tone, and one warmer and conversational for a more personal approach. The client selected the approach that best matched their communication style.</p>
+          <div class="modal-results">
+            <div class="result-item"><div class="result-num">2</div><div class="result-label">Copy variants</div></div>
+            <div class="result-item"><div class="result-num">LinkedIn</div><div class="result-label">Platform</div></div>
+            <div class="result-item"><div class="result-num">B2B</div><div class="result-label">Audience</div></div>
+          </div>
+          <p>The brief required balancing the excitement of a rebrand with reassurance for existing clients — making clear that while the name had changed, the expertise and relationships they'd built had not.</p>
+          <div class="modal-tags">
+            <span class="card-tag">Copywriting</span>
+            <span class="card-tag">LinkedIn</span>
+            <span class="card-tag">Brand Voice</span>
+            <span class="card-tag">B2B</span>
+          </div>
+        `
+      }
+    };
+
+    function openModal(id) {
+      const data = modals[id];
+      if (!data) return;
+      document.getElementById('modal-client').textContent = data.client;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-body').innerHTML = data.body;
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+    }
+
+    function closeModalDirect() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModalDirect();
+    });
+  </script>
+</body>
+</html>
